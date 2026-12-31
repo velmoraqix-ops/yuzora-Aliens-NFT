@@ -1,0 +1,58 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  icon?: string;
+  hasButton?: boolean;
+  buttonLabel?: string;
+  buttonHref?: string;
+}
+const {
+  title = 'Belum ada konten',
+  description = 'Ini adalah halaman placeholder. Konten akan segera dipublikasikan.',
+  icon = 'placeholder',
+  hasButton = false,
+  buttonLabel = 'Baca selengkapnya',
+  buttonHref = '/',
+} = Astro.props;
+---
+<article class="empty-state">
+  <div class="empty-icon">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="2" x2="22" y2="22"></line>
+      <polyline points="2 6 6 2 22 6"></polyline>
+    </svg>
+  </div>
+  {title && <h3>{title}</h3>}
+  {description && <p>{description}</p>}
+  {hasButton && <a href={buttonHref} class="btn btn-primary">{buttonLabel}</a>}
+</article>
+
+<style>
+  .empty-state {
+    padding: 64px 24px;
+    text-align: center;
+    border: 1px dashed var(--border-light);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.015);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    border-radius: 16px;
+    background: rgba(53, 201, 189, 0.1);
+    border: 1px solid rgba(53, 201, 189, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--purple-soft);
+    overflow: hidden;
+  }
+  .empty-state h3 { font-size: 1.25rem; margin-bottom: 12px; }
+  .empty-state p { color: var(--text-muted); margin-bottom: 24px; }
+  .empty-state .btn { width: 100%; max-width: 200px; margin: 0 auto; }
+</style>

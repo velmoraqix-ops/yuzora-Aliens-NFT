@@ -1,0 +1,192 @@
+﻿---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig, getCanonicalUrl, getAbsoluteImage } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown> | null;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  currentPath = Astro.url.pathname,
+  ogImage = siteConfig.ogImage,
+  ogType = 'website',
+  schema = null,
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title === 'Home' ? `${siteConfig.name} | ${siteConfig.tagline}` : `${title} | ${siteConfig.name}`;
+const canonical = getCanonicalUrl(currentPath);
+const absoluteOgImage = getAbsoluteImage(ogImage);
+
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  inLanguage: 'id',
+  ...(canonical ? { url: canonical } : {}),
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={siteConfig.name} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta name="theme-color" content="#1B2D38" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:locale" content={siteConfig.locale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(baseSchema).replace(/</g, '\\u003c')} is:inline />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} is:inline />}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+    <Navbar currentPath={currentPath} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      function initReveal() {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const root = document.documentElement;
+        if (reduce) { root.classList.remove('reveal-ready'); return; }
+
+        const selectors = [
+          '.home-hero .hero-copy > *',
+          '.home-hero .hero-mark',
+          '.intro-grid > *',
+          '.section-header',
+          '.explore-item',
+          '.featured-row',
+          '.category-row',
+          '.why-row',
+          '.roadmap-item',
+          '.phase-card',
+          '.community-copy > *',
+          '.community-note',
+          '.faq-preview-wrap',
+          '.faq-list .faq-item',
+          '.article-card',
+          '.category-card',
+          '.path-card',
+          '.about-section',
+          '.official-card',
+          '.principle-card',
+          '.cta-box',
+          '.article-body .content-h2',
+          '.article-body .content-h3',
+          '.article-body .callout',
+          '.article-body .content-table, .article-body .table-wrap',
+          '.related-card',
+          '.nav-prevnext',
+          '.disclaimer-section',
+          '.notfound-inner > *'
+        ];
+
+        const items = Array.from(document.querySelectorAll(selectors.join(',')));
+        if (!items.length) return;
+
+        items.forEach((el, i) => {
+          if (!(el instanceof HTMLElement)) return;
+          if (el.dataset.revealBound === 'true') return;
+          el.dataset.revealBound = 'true';
+          el.dataset.reveal = '';
+          // small stagger only within obvious groups
+          const parent = el.parentElement;
+          if (parent && (parent.classList.contains('explore-grid') || parent.classList.contains('featured-list') || parent.classList.contains('category-list') || parent.classList.contains('why-list') || parent.classList.contains('roadmap-list') || parent.classList.contains('articles-grid') || parent.classList.contains('category-grid') || parent.classList.contains('paths-grid') || parent.classList.contains('official-grid') || parent.classList.contains('principles-grid'))) {
+            const idx = Array.from(parent.children).indexOf(el);
+            el.style.setProperty('--reveal-delay', Math.min(idx * 40, 200) + 'ms');
+          }
+        });
+
+        root.classList.add('reveal-ready');
+
+        const show = (el) => el.classList.add('is-visible');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(show);
+          return;
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              show(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+        items.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            show(el);
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+
+      function initSmoothAnchors() {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          if (a.dataset.anchorBound === 'true') return;
+          a.dataset.anchorBound = 'true';
+          a.addEventListener('click', (e) => {
+            const href = a.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76;
+            const top = target.getBoundingClientRect().top + window.scrollY - headerH - 20;
+            window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? 'auto' : 'smooth' });
+            history.pushState(null, '', href);
+          });
+        });
+      }
+
+      initReveal();
+      initSmoothAnchors();
+      document.addEventListener('astro:page-load', () => { initReveal(); initSmoothAnchors(); });
+    </script>
+  </body>
+</html>
+
+

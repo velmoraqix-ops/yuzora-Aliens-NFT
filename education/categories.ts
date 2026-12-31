@@ -1,0 +1,60 @@
+﻿import type { EducationCategory } from './types';
+
+export const categories: EducationCategory[] = [
+  {
+    id: 'nft-fundamentals',
+    title: 'NFT Fundamentals',
+    shortTitle: 'NFT Fundamentals',
+    description: 'Mengenal dasar-dasar NFT, karakteristiknya, fungsi, penggunaan, dan konsep kepemilikan digital.',
+    level: 'Beginner',
+    icon: 'nft',
+  },
+  {
+    id: 'blockchain-fundamentals',
+    title: 'Blockchain Fundamentals',
+    shortTitle: 'Blockchain',
+    description: 'Mempelajari teknologi blockchain yang menjadi dasar berbagai aplikasi NFT dan Web3.',
+    level: 'Beginner - Intermediate',
+    icon: 'chain',
+  },
+  {
+    id: 'crypto-wallet',
+    title: 'Crypto & Wallet Fundamentals',
+    shortTitle: 'Crypto & Wallet',
+    description: 'Mempelajari cryptocurrency, crypto wallet, kunci digital, dan transaksi blockchain.',
+    level: 'Beginner - Intermediate',
+    icon: 'wallet',
+  },
+  {
+    id: 'nft-marketplace',
+    title: 'NFT Marketplace & Creation',
+    shortTitle: 'NFT Marketplace',
+    description: 'Mempelajari cara NFT dibuat, diterbitkan, diperjualbelikan, dan ditampilkan di marketplace.',
+    level: 'Beginner - Intermediate',
+    icon: 'market',
+  },
+  {
+    id: 'web3-ecosystem',
+    title: 'Web3 Ecosystem',
+    shortTitle: 'Web3 Ecosystem',
+    description: 'Mengenal konsep internet terdesentralisasi dan aplikasi yang dibangun menggunakan blockchain.',
+    level: 'Intermediate',
+    icon: 'web3',
+  },
+  {
+    id: 'nft-security',
+    title: 'NFT Security & Safety',
+    shortTitle: 'NFT Security',
+    description: 'Memahami risiko keamanan dalam NFT dan cryptocurrency serta cara melindungi aset digital.',
+    level: 'Beginner - Advanced',
+    icon: 'shield',
+  },
+  {
+    id: 'advanced-nft',
+    title: 'Advanced NFT Knowledge',
+    shortTitle: 'Advanced NFT',
+    description: 'Mempelajari aspek teknis NFT, standar token, penyimpanan data, rarity, dan interoperabilitas.',
+    level: 'Advanced',
+    icon: 'advanced',
+  },
+];

@@ -1,0 +1,18 @@
+﻿---
+interface Props {
+  label: string;
+  value?: string;
+  type?: 'default' | 'purple' | 'blue' | 'soon';
+}
+const { label, value, type = 'default' } = Astro.props;
+const typeClass = {
+  default: 'badge-default',
+  purple: 'badge-purple',
+  blue: 'badge-blue',
+  soon: 'badge-soon',
+}[type];
+---
+<span class={`badge ${typeClass}`}>
+  {label}
+  {value !== undefined && <span class="sr-only">{value}</span>}
+</span>

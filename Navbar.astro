@@ -1,0 +1,200 @@
+﻿---
+import { navItems, navCtas } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href + '/');
+}
+---
+
+<header class="site-header" id="site-header">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand" aria-label="Yuzora AI - Beranda">
+      <span class="brand-gem" aria-hidden="true"></span>
+      <span class="brand-wordmark">YUZORA <span class="brand-accent">AI</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigasi utama">
+      <ul class="nav-links">
+        {navItems.map((item) => {
+          const active = isCurrent(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                class:list={['nav-link', { active }]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href={navCtas.primary.href} class="btn btn-primary btn-sm nav-cta-desktop">
+        {navCtas.primary.label}
+      </a>
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobile-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="hamburger" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-backdrop" id="mobile-backdrop"></div>
+    <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+      <div class="mobile-menu-head">
+        <span class="brand-wordmark">YUZORA <span class="brand-accent">AI</span></span>
+        <button type="button" class="mobile-close" id="mobile-close" aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Navigasi mobile">
+        <ul class="mobile-nav-list">
+          {navItems.map((item) => {
+            const active = isCurrent(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={['mobile-nav-link', { active }]}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <div class="mobile-cta-group">
+        <a href={navCtas.primary.href} class="btn btn-primary">{navCtas.primary.label}</a>
+        <a href={navCtas.secondary.href} class="btn btn-secondary">{navCtas.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: var(--header-h);
+    background: rgba(20, 36, 48, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(52, 85, 104, 0.45);
+  }
+  .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+  .brand-gem { width: 10px; height: 10px; background: #35C9BD; transform: rotate(45deg); border-radius: 1px; flex-shrink: 0; }
+  .brand-wordmark { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.05em; color: #F2F8FA; line-height: 1; }
+  .brand-accent { color: #9BDFD8; }
+  .nav-desktop { display: flex; align-items: center; }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-link { font-size: 0.92rem; font-weight: 500; color: #A8BCC6; padding: 8px 0; position: relative; transition: color var(--dur-control) var(--ease-out); }
+  .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #35C9BD; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-control) var(--ease-out), opacity var(--dur-control) var(--ease-out); opacity: 0; }
+  .nav-link:hover { color: #F2F8FA; }
+  .nav-link.active { color: #F2F8FA; }
+  .nav-link:hover::after { transform: scaleX(0.45); opacity: 0.6; }
+  .nav-link.active::after { transform: scaleX(1); opacity: 1; }
+  .nav-actions { display: flex; align-items: center; gap: 14px; }
+  .mobile-toggle { display: none; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--border-light); background: rgba(255,255,255,0.02); color: #F2F8FA; margin-left: 4px; }
+  .mobile-toggle:hover { border-color: #5E96A8; }
+  .hamburger { width: 20px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .hamburger span { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform var(--dur-control) var(--ease-out), opacity var(--dur-control) var(--ease-out); transform-origin: center; }
+  .mobile-toggle[aria-expanded="true"] .hamburger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .mobile-toggle[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; }
+  .mobile-toggle[aria-expanded="true"] .hamburger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .mobile-menu { position: fixed; inset: 0; z-index: 500; visibility: hidden; pointer-events: none; }
+  .mobile-menu.is-open { visibility: visible; pointer-events: auto; }
+  .mobile-menu-backdrop { position: absolute; inset: 0; background: rgba(8, 16, 22, 0.6); opacity: 0; transition: opacity var(--dur-panel) var(--ease-out); }
+  .mobile-menu.is-open .mobile-menu-backdrop { opacity: 1; }
+  .mobile-menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 88vw); background: #15232D; border-left: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; transform: translateX(100%); transition: transform var(--dur-panel) var(--ease-smooth); overflow-y: auto; }
+  .mobile-menu.is-open .mobile-menu-panel { transform: translateX(0); }
+  .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .mobile-close { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--border-light); color: var(--text-muted); background: transparent; }
+  .mobile-close:hover { color: #F2F8FA; border-color: #5E96A8; }
+  .mobile-nav-list { display: flex; flex-direction: column; gap: 6px; list-style: none; }
+  .mobile-nav-link { display: block; padding: 14px 16px; border-radius: 8px; color: var(--text-muted); font-size: 1rem; font-weight: 500; transition: color var(--dur-control) var(--ease-out), background-color var(--dur-control) var(--ease-out), border-color var(--dur-control) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .mobile-nav-link:hover { color: #F2F8FA; background: rgba(255,255,255,0.03); }
+  .mobile-nav-link:active { transform: scale(0.99); }
+  .mobile-nav-link.active { color: #F2F8FA; background: rgba(53, 201, 189, 0.07); border: 1px solid rgba(53, 201, 189, 0.18); }
+  .mobile-cta-group { margin-top: auto; padding-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .mobile-cta-group .btn { width: 100%; }
+  @media (max-width: 920px) { .nav-desktop { display: none; } .nav-cta-desktop { display: none; } .mobile-toggle { display: inline-flex; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-backdrop, .mobile-menu-panel, .hamburger span, .nav-link::after, .mobile-nav-link { transition: none !important; }
+  }
+</style>
+
+<script>
+  function initMobileNav() {
+    const toggle = document.getElementById('mobile-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const close = document.getElementById('mobile-close');
+    const backdrop = document.getElementById('mobile-backdrop');
+    const panel = menu?.querySelector('.mobile-menu-panel');
+    if (!toggle || !menu || !close || !backdrop || !panel) return;
+    if (toggle.dataset.bound === 'true') return;
+    toggle.dataset.bound = 'true';
+
+    const links = menu.querySelectorAll('a[href]');
+    panel.inert = true;
+
+    function open() {
+      menu.classList.add('is-open');
+      menu.setAttribute('aria-hidden', 'false');
+      panel.inert = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Tutup menu navigasi');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
+      panel.inert = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Buka menu navigasi');
+      document.body.style.overflow = '';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.contains('is-open');
+      if (isOpen) closeMenu(); else open();
+    });
+    close.addEventListener('click', closeMenu);
+    backdrop.addEventListener('click', closeMenu);
+    links.forEach((a) => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 920 && menu.classList.contains('is-open')) closeMenu();
+    });
+  }
+
+  initMobileNav();
+  document.addEventListener('astro:page-load', initMobileNav);
+</script>

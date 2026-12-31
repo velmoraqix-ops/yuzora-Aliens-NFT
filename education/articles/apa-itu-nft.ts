@@ -1,0 +1,41 @@
+import { defineArticle } from '../types';
+
+export const apaItuNft = defineArticle({
+  id: 'nft-fund-001',
+  slug: 'apa-itu-nft',
+  title: 'Apa Itu NFT?',
+  description: 'NFT (Non-Fungible Token) adalah token non-fungibel yang memiliki identitas unik dan tidak dapat digantikan dengan satuan lain. Berbeda dengan kripto seperti Bitcoin, setiap NFT memiliki properti unik yang membuatnya berbeda.',
+  category: 'nft-fundamentals',
+  level: 'beginner',
+  readingTime: 6,
+  updatedAt: '2026-01-15',
+  tags: ['NFT', 'digital-asset', 'tokennon-fungible'],
+  keywords: ['NFT', 'non-fungible', 'digital ownership', 'blockchain', 'asset digital'],
+  content: [
+    { type: 'paragraph', text: 'Dalam beberapa tahun terakhir, NFT telah menjadi salah satu topik paling hangat dalam dunia teknologi dan seni digital. Namun, banyak orang masih bingung tentang apa sebenarnya NFT itu dan mengapa nilai nilainya bisa mencapai miliaran dolar.' },
+    { type: 'heading', level: 3, text: 'Definisi Sederhana', id: 'definisi-sederhana' },
+    { type: 'paragraph', text: 'NFT atau Non-Fungible Token adalah satuan data yang disimpan di blockchain yang mewakili objek digital unik. Istilah "non-fungible" berarti "bisa digantikan". Pada kasus NFT, halnya justru kebalikan: setiap token ini unik dan tidak bisa digantikan dengan yang lainnya karena memiliki identitas dan nilai masing-masing.' },
+    { type: 'heading', level: 3, text: 'Bagaimana NFT Berbeda dari Kripto?', id: 'beda-dari-kripto' },
+    { type: 'paragraph', text: 'Banyak orang mengira NFT dan cryptocurrency sama-sama "uang digital", tetapi ada perbedaan fundamental. Cryptocurrency seperti Bitcoin atau Ethereum adalah "fungible", artinya setiap satunya memiliki nilai yang sama dan dapat ditukar-menukar. Satu Bitcoin selalu setara satu Bitcoin. Sebaliknya, NFT memiliki nilai dan identitas yang unik, sehingga tidak ada dua NFT yang identik meskipun tampilannya mirip.' },
+    { type: 'heading', level: 3, text: 'Contoh NFT dalam Kehidupan Nyata', id: 'contoh-dunia' },
+    { type: 'paragraph', text: 'NFT dapat berupa gambar, musik, video, virtual land, bahkan tweet. Contoh yang populer meliputi koleksi CryptoPunks, Bored Ape Yacht Club, maupun penjualan lukisan digital oleh artist seperti Beeple yang dijual lebuh-lebuan dolar. Namun, NFT juga dapat merepresentasikan hak atas properti virtual, sertifikat digital, atau identitas online.' },
+    { type: 'heading', level: 3, text: 'Mekanisme Kerja', id: 'mekanisme-kerja' },
+    { type: 'paragraph', text: 'Setiap NFT diciptakan (minting) melalui smart contract pada blockchain, biasanya Ethereum. Proses ini mencatat kepemilikan dan riwayat transmisi token ke ledger yang terdistribusi. Ketika Anda membeli NFT, Anda mendapatkan alamat wallet yang terdaftar sebagai pemilik asli di blockchain, meskipun file digital-nya dapat dibagikan secara luas.' },
+    { type: 'heading', level: 3, text: 'Penting Diperhatikan', id: 'penting-diperhatikan' },
+    { type: 'paragraph', text: 'Penting untuk memahami bahwa kepemilikan NFT tidak sama dengan kepemilikan hak cipta. Anda mungkin memiliki token NFT tertentu, tetapi creator tetap mungkin menjaga hak cipta pada underlying file. Hak penggunaan bergantung pada lisensi yang diberikan saat pembelian.' },
+  ],
+  keyTakeaways: [
+    'NFT adalah token non-fungibel dengan identitas unik di blockchain.',
+    'Setiap NFT unik dan tidak dapat digantikan satuan-for-satuan.',
+    'Kepemilikan NFT tercatat di blockchain, bukan melalui lembaga pusat.',
+    'Kepemilikan token tidak selalu berarti memiliki hak cipta penuh.',
+    'Nilai NFT ditentukan oleh permintaan pasar, rarity, dan utilitas.',
+  ],
+  references: [
+    { title: 'Ethereum NFT Documentation', url: 'https://ethereum.org/en/nft/', source: 'Ethereum.org' },
+    { title: 'Understanding NFTs', url: 'https://www.investopedia.com/terms/n/nft.asp', source: 'Investopedia' },
+  ],
+  relatedArticles: ['perbedaan-nft-dan-cryptocurrency', 'bagaimana-cara-kerja-nft'],
+  previousArticle: undefined,
+  nextArticle: 'perbedaan-nft-dan-cryptocurrency',
+});

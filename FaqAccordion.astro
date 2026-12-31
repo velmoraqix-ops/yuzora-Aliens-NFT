@@ -1,0 +1,96 @@
+---
+import type { FaqItem } from '../data/faq';
+
+interface Props {
+  items: FaqItem[];
+  limit?: number;
+}
+const { items, limit } = Astro.props;
+const visible = typeof limit === 'number' ? items.slice(0, limit) : items;
+---
+<div class="faq-list">
+  {visible.map((item) => (
+    <details class="faq-item">
+      <summary class="faq-question">
+        <span class="faq-question-text">{item.question}</span>
+        <span class="faq-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" class="faq-icon-v"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </span>
+      </summary>
+      <div class="faq-answer">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq-list { display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color var(--dur-control) var(--ease-out), background-color var(--dur-control) var(--ease-out);
+  }
+  .faq-item:hover { border-color: rgba(53, 201, 189, 0.3); }
+  .faq-item[open] {
+    border-color: rgba(53, 201, 189, 0.4);
+    background: #1A2E3A;
+  }
+  .faq-question {
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #F2F8FA;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-question-text { flex: 1; }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--purple-soft);
+    margin-top: 2px;
+    transition: transform var(--dur-control) var(--ease-out), color var(--dur-control) var(--ease-out);
+  }
+  .faq-icon-v { transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-control) var(--ease-out); transform-origin: center; }
+  .faq-item[open] .faq-icon-v { opacity: 0; transform: scaleY(0); }
+  .faq-item[open] .faq-icon { transform: rotate(180deg); }
+  .faq-answer { padding: 0 24px 24px; }
+  .faq-answer p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.85;
+    font-size: 0.975rem;
+    max-width: 900px;
+  }
+  .faq-item[open] .faq-answer {
+    animation: faq-reveal var(--dur-panel) var(--ease-out);
+  }
+  @keyframes faq-reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item[open] .faq-answer { animation: none; }
+    .faq-icon, .faq-icon-v { transition: none; }
+  }
+  @media (max-width: 640px) {
+    .faq-question { padding: 18px 18px; font-size: 0.95rem; }
+    .faq-answer { padding: 0 18px 20px; }
+  }
+</style>

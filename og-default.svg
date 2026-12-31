@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Yuzora AI - Komunitas Edukasi Web3">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F1C26;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#18303D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#142430;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="75%" cy="35%" r="35%">
+      <stop offset="0%" style="stop-color:#35C9BD;stop-opacity:0.55" />
+      <stop offset="100%" style="stop-color:#35C9BD;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="75%" r="30%">
+      <stop offset="0%" style="stop-color:#75CFF0;stop-opacity:0.35" />
+      <stop offset="100%" style="stop-color:#75CFF0;stop-opacity:0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#35C9BD" />
+      <stop offset="100%" style="stop-color:#75CFF0" />
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="900" cy="220" rx="420" ry="320" fill="url(#glow1)"/>
+  <ellipse cx="220" cy="480" rx="320" ry="260" fill="url(#glow2)"/>
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="90" r="1.5" opacity="0.8"/><circle cx="280" cy="160" r="1" opacity="0.5"/>
+    <circle cx="450" cy="70" r="1.2" opacity="0.7"/><circle cx="620" cy="130" r="1" opacity="0.4"/>
+    <circle cx="820" cy="80" r="1.5" opacity="0.6"/><circle cx="1050" cy="140" r="1" opacity="0.5"/>
+    <circle cx="1100" cy="320" r="1.2" opacity="0.6"/><circle cx="980" cy="480" r="1" opacity="0.4"/>
+    <circle cx="160" cy="520" r="1.3" opacity="0.5"/><circle cx="340" cy="560" r="1" opacity="0.4"/>
+    <circle cx="700" cy="540" r="1.2" opacity="0.5"/><circle cx="560" cy="420" r="1" opacity="0.3"/>
+    <circle cx="1080" cy="560" r="1.5" opacity="0.4"/><circle cx="60" cy="320" r="1" opacity="0.5"/>
+  </g>
+  <!-- decorative ring -->
+  <circle cx="920" cy="300" r="170" fill="none" stroke="#35C9BD" stroke-width="1" opacity="0.25"/>
+  <circle cx="920" cy="300" r="130" fill="none" stroke="#75CFF0" stroke-width="1" opacity="0.18"/>
+  <circle cx="920" cy="300" r="220" fill="none" stroke="#35C9BD" stroke-width="0.8" opacity="0.12"/>
+  <circle cx="920" cy="300" r="5" fill="#7DDDD4" opacity="0.9"/>
+  <circle cx="1050" cy="200" r="3" fill="#75CFF0" opacity="0.8"/>
+  <circle cx="800" cy="420" r="3" fill="#7DDDD4" opacity="0.7"/>
+  <circle cx="1100" cy="380" r="2" fill="#F2F8FA" opacity="0.7"/>
+
+  <!-- content -->
+  <g transform="translate(90, 210)">
+    <rect x="0" y="0" width="44" height="4" rx="2" fill="url(#accent)"/>
+    <text x="56" y="8" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#7DDDD4" letter-spacing="4">KOMUNITAS EDUKASI WEB3</text>
+
+    <text x="0" y="88" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#F2F8FA" letter-spacing="1">YUZORA</text>
+    <text x="320" y="88" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#7DDDD4" letter-spacing="1">AI</text>
+
+    <text x="0" y="140" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#A8BCC6">Jelajahi Dunia NFT dan Web3</text>
+    <text x="0" y="175" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#A8BCC6">melalui edukasi yang jelas dan bertanggung jawab.</text>
+
+    <g transform="translate(0, 225)">
+      <rect x="0" y="0" width="120" height="36" rx="18" fill="#35C9BD" fill-opacity="0.18" stroke="#35C9BD" stroke-opacity="0.45"/>
+      <text x="60" y="23" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#AEEFEB">NFT</text>
+      <rect x="132" y="0" width="140" height="36" rx="18" fill="#35C9BD" fill-opacity="0.18" stroke="#35C9BD" stroke-opacity="0.45"/>
+      <text x="202" y="23" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#AEEFEB">Blockchain</text>
+      <rect x="284" y="0" width="110" height="36" rx="18" fill="#75CFF0" fill-opacity="0.12" stroke="#75CFF0" stroke-opacity="0.4"/>
+      <text x="339" y="23" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#9BDEF7">Web3</text>
+    </g>
+  </g>
+
+  <!-- bottom line -->
+  <rect x="90" y="570" width="1020" height="1" fill="#26404F"/>
+  <text x="90" y="598" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#7E98A5">yuzora.ai  •  Public Community Website</text>
+</svg>
